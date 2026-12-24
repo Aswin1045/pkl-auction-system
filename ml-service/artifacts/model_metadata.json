@@ -1,0 +1,119 @@
+{
+  "status": "READY",
+  "trained_at": "2026-12-24T10:27:16.983619+00:00",
+  "xgboost_available": false,
+  "sample_size_total": 24,
+  "sample_size_verified_prices": 14,
+  "best_price_model": "LinearRegression",
+  "price_models": [
+    {
+      "model_name": "LinearRegression",
+      "mae": 50.05,
+      "rmse": 63.0,
+      "r2": -0.3143,
+      "available": true,
+      "notes": "Regularized Ridge linear regression with StandardScaler."
+    },
+    {
+      "model_name": "RandomForestRegressor",
+      "mae": 59.39,
+      "rmse": 67.01,
+      "r2": -0.4871,
+      "available": true,
+      "notes": null
+    },
+    {
+      "model_name": "XGBoostRegressor",
+      "mae": 72.93,
+      "rmse": 81.0,
+      "r2": -1.1724,
+      "available": false,
+      "notes": "xgboost package not installed in current environment; using scikit-learn GradientBoostingRegressor fallback for this slot."
+    }
+  ],
+  "feature_columns": [
+    "age",
+    "pos_raider",
+    "pos_defender",
+    "pos_all_rounder",
+    "matches_played",
+    "total_raid_points",
+    "total_tackle_points",
+    "raid_success_rate",
+    "tackle_success_rate",
+    "average_raid_points",
+    "average_tackle_points",
+    "super_raids",
+    "super_tackles",
+    "consistency_rating",
+    "overall_rating",
+    "base_price_lakhs"
+  ],
+  "feature_importance": [
+    {
+      "feature": "consistency_rating",
+      "importance": 0.3709
+    },
+    {
+      "feature": "base_price_lakhs",
+      "importance": 0.1458
+    },
+    {
+      "feature": "raid_success_rate",
+      "importance": 0.0824
+    },
+    {
+      "feature": "matches_played",
+      "importance": 0.0789
+    },
+    {
+      "feature": "average_raid_points",
+      "importance": 0.0769
+    },
+    {
+      "feature": "age",
+      "importance": 0.0708
+    },
+    {
+      "feature": "overall_rating",
+      "importance": 0.0577
+    },
+    {
+      "feature": "tackle_success_rate",
+      "importance": 0.0359
+    },
+    {
+      "feature": "total_raid_points",
+      "importance": 0.0223
+    },
+    {
+      "feature": "super_raids",
+      "importance": 0.0198
+    },
+    {
+      "feature": "pos_all_rounder",
+      "importance": 0.0197
+    },
+    {
+      "feature": "super_tackles",
+      "importance": 0.0061
+    },
+    {
+      "feature": "pos_raider",
+      "importance": 0.0054
+    },
+    {
+      "feature": "total_tackle_points",
+      "importance": 0.0046
+    },
+    {
+      "feature": "average_tackle_points",
+      "importance": 0.0023
+    },
+    {
+      "feature": "pos_defender",
+      "importance": 0.0005
+    }
+  ],
+  "data_honesty_notice": "Models trained on 14 publicly reported PKL Season 11 auction sale labels (total curated catalog: 24 players). Because 14 rows is a small sample, cross-validated metrics reflect directional valuation estimates rather than production-grade historical accuracy. Import larger Kaggle auction datasets via ml-service/scripts/preprocess_kaggle.py to improve generalization."
+}

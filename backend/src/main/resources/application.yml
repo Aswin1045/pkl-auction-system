@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: pkl-ai-auction-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    # Override JWT_SECRET in production with a strong >=256-bit random string
+    secret: ${JWT_SECRET:pkl-ai-auction-dev-only-change-me-in-production-secret-key-2026-secure}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000}
+  ml-service:
+    url: ${ML_SERVICE_URL:http://localhost:8000}
+    timeout-ms: ${ML_SERVICE_TIMEOUT_MS:4000}
+  seed:
+    enabled: ${SEED_DATA_ENABLED:true}
+  squad-rules:
+    min-squad-size: ${PKL_MIN_SQUAD_SIZE:18}
+    max-squad-size: ${PKL_MAX_SQUAD_SIZE:25}
+    min-foreign-players: ${PKL_MIN_FOREIGN_PLAYERS:2}
+    max-foreign-players: ${PKL_MAX_FOREIGN_PLAYERS:4}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
