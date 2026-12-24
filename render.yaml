@@ -35,11 +35,9 @@ services:
       - key: HIBERNATE_DDL_AUTO
         value: update
       - key: DATABASE_URL
-        sync: false # Set to jdbc:postgresql://<host>:5432/pklauction from Render DB info
-      - key: DB_USERNAME
         fromDatabase:
           name: pkl-ai-auction-db
-          property: user
+          property:  connectionString
       - key: DB_PASSWORD
         fromDatabase:
           name: pkl-ai-auction-db
